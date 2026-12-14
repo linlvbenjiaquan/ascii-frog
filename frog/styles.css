@@ -1,0 +1,101 @@
+:root {
+  color-scheme: dark;
+  background: #030605;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 42%, #142017 0%, #080d0a 34%, #030605 72%);
+}
+
+body {
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+#ascii-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ambient-light {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 49%;
+  width: min(58vw, 620px);
+  height: min(72vh, 760px);
+  border-radius: 46% 54% 44% 56% / 52% 46% 54% 48%;
+  background: rgba(212, 177, 54, 0.09);
+  filter: blur(95px);
+  transform: translate(-50%, -50%);
+  animation: breathe 7s ease-in-out infinite;
+}
+
+.vignette {
+  position: absolute;
+  z-index: 2;
+  inset: -1px;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 45%, rgba(1, 3, 2, 0.24) 72%, rgba(0, 1, 1, 0.74) 100%),
+    linear-gradient(rgba(255, 255, 255, 0.012) 50%, rgba(0, 0, 0, 0.018) 50%);
+  background-size: auto, 100% 4px;
+  mix-blend-mode: multiply;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.62;
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    cursor: default;
+  }
+
+  .ambient-light {
+    width: 86vw;
+    filter: blur(76px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-light {
+    animation: none;
+  }
+
+  .vignette {
+    background:
+      radial-gradient(ellipse at center, transparent 44%, rgba(1, 3, 2, 0.3) 74%, rgba(0, 1, 1, 0.72) 100%);
+  }
+}
