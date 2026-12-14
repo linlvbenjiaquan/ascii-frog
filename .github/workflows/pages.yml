@@ -34,7 +34,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html styles.css app.js ascii-core.js LICENSE NOTICE.md README.md .nojekyll _site/
-          cp -R assets frog _site/
+          cp -R assets docs frog _site/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
