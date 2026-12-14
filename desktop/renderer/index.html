@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'self'"
+  >
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b09">
+  <title>ASCII Frog</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span>@</span>
+        </div>
+        <div>
+          <h1>ASCII FROG</h1>
+          <p>把照片变成真正的字符画</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="button ghost" id="sample-button" type="button">奶蛙示例</button>
+        <button class="button primary" id="pick-button" type="button">选择图片</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="control-panel">
+        <section class="file-card">
+          <div class="thumbnail">
+            <img id="source-thumbnail" alt="">
+          </div>
+          <div class="file-copy">
+            <span class="eyebrow">当前图片</span>
+            <strong id="file-name">等待图片</strong>
+            <span id="image-meta">支持 JPG、PNG、WEBP</span>
+          </div>
+        </section>
+
+        <section class="control-group">
+          <div class="group-heading">
+            <span>图像参数</span>
+            <button class="text-button" id="reset-button" type="button">重置</button>
+          </div>
+
+          <label class="range-control" for="columns">
+            <span>字符密度</span>
+            <output id="columns-value">112 列</output>
+            <input id="columns" type="range" min="52" max="180" value="112" step="1">
+          </label>
+
+          <label class="range-control" for="brightness">
+            <span>亮度</span>
+            <output id="brightness-value">0</output>
+            <input id="brightness" type="range" min="-55" max="55" value="0" step="1">
+          </label>
+
+          <label class="range-control" for="contrast">
+            <span>对比度</span>
+            <output id="contrast-value">0</output>
+            <input id="contrast" type="range" min="-65" max="65" value="0" step="1">
+          </label>
+
+          <label class="select-control" for="charset">
+            <span>字符集</span>
+            <select id="charset">
+              <option value="detail">细致 · 10 级</option>
+              <option value="balanced">丰富 · 24 级</option>
+              <option value="minimal">极简 · 7 级</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="control-group switches">
+          <label class="switch-row">
+            <span>
+              <strong>保留原图颜色</strong>
+              <small>关闭后使用黄绿色单色字符</small>
+            </span>
+            <input id="color-toggle" type="checkbox" checked>
+            <i aria-hidden="true"></i>
+          </label>
+
+          <label class="switch-row">
+            <span>
+              <strong>清理纯色背景</strong>
+              <small>适合白底商品图和人物图</small>
+            </span>
+            <input id="background-toggle" type="checkbox" checked>
+            <i aria-hidden="true"></i>
+          </label>
+        </section>
+
+        <section class="export-group">
+          <div class="group-heading">
+            <span>导出文件</span>
+            <small>全部在本机处理</small>
+          </div>
+          <button class="export-button" id="export-html" type="button">
+            <span class="format-mark">HTML</span>
+            <span>
+              <strong>彩色 HTML</strong>
+              <small>单文件、离线可打开</small>
+            </span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="export-button" id="export-txt" type="button">
+            <span class="format-mark">TXT</span>
+            <span>
+              <strong>纯 ASCII 文本</strong>
+              <small>不包含图片或颜色数据</small>
+            </span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+        </section>
+      </aside>
+
+      <section class="preview-column">
+        <div class="preview-toolbar">
+          <div class="window-dots" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </div>
+          <span id="preview-status">正在准备画布</span>
+          <span id="grid-size">—</span>
+        </div>
+
+        <div class="preview-shell" id="preview-shell">
+          <canvas id="preview-canvas" aria-label="ASCII 字符画预览"></canvas>
+          <div class="scanlines" aria-hidden="true"></div>
+          <div class="drag-overlay" id="drag-overlay">
+            <div class="drop-mark">+</div>
+            <strong>松开以载入图片</strong>
+            <span>仍然只处理这一张</span>
+          </div>
+          <div class="empty-state" id="empty-state" hidden>
+            <span>DROP IMAGE</span>
+            <strong>拖一张图片到这里</strong>
+            <small>JPG · PNG · WEBP</small>
+          </div>
+        </div>
+
+        <footer class="preview-footer">
+          <span>拖入图片也可以直接替换当前内容</span>
+          <span>预览可移动鼠标产生字符波纹</span>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <input id="file-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" hidden>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./ascii-core.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

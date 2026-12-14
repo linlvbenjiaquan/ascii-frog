@@ -2,3 +2,6 @@
 Thumbs.db
 *.log
 .edge-*
+desktop/node_modules/
+desktop/release/
+desktop/artifacts/

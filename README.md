@@ -95,7 +95,8 @@ python -m http.server 8123
 
 然后打开 `http://127.0.0.1:8123/`。
 
-Windows 桌面版使用 Electron 构建，可从 Releases 下载已经打包好的便携版本。
+Windows 桌面版的 Electron 源码位于 [`desktop/`](desktop/)，也可以直接从
+Releases 下载已经打包好的便携版本。
 
 ## 许可
 
